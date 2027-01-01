@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  在哔哩哔哩创作中心上传管理页新增发布日历视图，按日展示全部投稿（含定时待发）的发布时间，并提示漏发空档。
 // @author       bilibili-publish-calendar
-// @license      MIT
+// @license      MITNC-1.1 (see LICENSE)
 // @match        https://member.bilibili.com/platform/upload-manager/article*
 // @run-at       document-idle
 // @grant        none
@@ -14,7 +14,7 @@
 
 /*!
  * B站创作中心 · 发布日历 v1.0.0 · 单文件用户脚本（Tampermonkey / Violentmonkey）
- * 由 scripts/build-userscript.js 于 2027-01-01 20:01:26 自动生成
+ * 由 scripts/build-userscript.js 于 2027-01-01 20:13:32 自动生成
  * 源码在 src/ 下按功能分模块，请改 src/ 后重新构建，不要直接编辑本文件
  * 模块顺序与 manifest.json 的 content_scripts[0].js 完全一致（共 22 个）
  */

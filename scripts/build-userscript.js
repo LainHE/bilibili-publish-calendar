@@ -126,7 +126,7 @@ function buildHeader(input) {
     ['version', input.version],
     ['description', input.manifest.description],
     ['author', AUTHOR],
-    ['license', 'MIT']
+    ['license', 'MITNC-1.1 (see LICENSE)']
   ];
 
   input.matches.forEach(function (m) {

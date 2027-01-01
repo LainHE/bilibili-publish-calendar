@@ -4,6 +4,10 @@
 按天展示你全部投稿（已发布 + 定时待发的未来稿件）的发布时间，用日格深浅表示当日更新量，
 并自动标出连续 3 天以上的漏发空档，同时给出「今日发布 / 本月合计 / 连续更新 / 最近断更」四项指标。
 
+![发布日历面板预览](docs/images/calendar-preview.png)
+
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 ---
 
 ## 一、安装与加载
@@ -205,6 +209,19 @@ app.js 启动
 ---
 
 ## 十、许可与免责
+
+### 许可证：MITNC-1.1
+
+本项目采用 [MIT + No Capture License 1.1（MITNC-1.1）](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)，完整条款见仓库根目录的 `LICENSE` 文件。
+
+- **NC 指「No Capture」，不是 NonCommercial**：个人使用、修改、fork、分发、商用、转售均完全自由
+- 唯一限制：对同时满足「用公开作品训练通用 AI 模型」与「对公众施加不对称研究限制，或将前沿模型 VIP 门控给少数人」的主体，不授予本许可项下任何权利；该主体停止此类行为并公开可验证满 30 日后，权利自动恢复
+- 属于 source-available 许可，非 OSI 开源许可，与 GPL/AGPL 等 copyleft 许可不兼容
+- 把自己的代码粘贴进任意 AI 工具供个人使用，不受本许可限制
+
+> 若要更换许可，直接替换 `LICENSE` 全文即可。`package.json` 的 `license` 字段已按 npm 对自定义许可的规范写法设为 `SEE LICENSE IN LICENSE`，用户脚本头部的 `@license` 同步标注为 MITNC-1.1。
+
+### 免责
 
 纯前端扩展，只在本地读取你自己的稿件列表数据，不向任何第三方发送信息，无后端。
 接口字段与风控策略取决于 B 站侧实现，若接口变更需按上文「修改入口」自行适配。
