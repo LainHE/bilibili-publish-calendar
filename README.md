@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 4b86598ebb8d173bfb9420428dc398a7_3aa3366d05d211f2a246525400de85a5
-    ReservedCode1: BI4cebwLvuvZOdgY4L9ZiIeX4ObsVDoA268gpxowAOMtHNwUbJLYgbX/GnWs3vlU9DLT3Q9TAVxkhgA3Ywanw1sD+2fBsncIf3q0EjadS+CSh93P5xJWENQWiBsK4qmZaxNe7uYQwWQOo6y1gVmKk4MzYP+yu1PmlOlBigEzF2uaKfSFfM9+yoDT+FI=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 4b86598ebb8d173bfb9420428dc398a7_3aa3366d05d211f2a246525400de85a5
-    ReservedCode2: BI4cebwLvuvZOdgY4L9ZiIeX4ObsVDoA268gpxowAOMtHNwUbJLYgbX/GnWs3vlU9DLT3Q9TAVxkhgA3Ywanw1sD+2fBsncIf3q0EjadS+CSh93P5xJWENQWiBsK4qmZaxNe7uYQwWQOo6y1gVmKk4MzYP+yu1PmlOlBigEzF2uaKfSFfM9+yoDT+FI=
----
-
 # 哔哩哔哩创作中心 · 发布日历（Edge / Chrome MV3 扩展）
 
 在 `https://member.bilibili.com/platform/upload-manager/article` 页面顶部新增一块**发布日历面板**，
@@ -219,4 +208,3 @@ app.js 启动
 
 纯前端扩展，只在本地读取你自己的稿件列表数据，不向任何第三方发送信息，无后端。
 接口字段与风控策略取决于 B 站侧实现，若接口变更需按上文「修改入口」自行适配。
-*（内容由AI生成，仅供参考）*
