@@ -141,6 +141,8 @@ npm run build
 
 两个工作流都不依赖第三方发布 Action，发布用的是 runner 自带的 `gh` CLI 和仓库内置 `GITHUB_TOKEN`，不需要往仓库里放 PAT。
 
+构建是**可复现**的：产物头部不写构建时间，同样的 `src/` 一定生成逐字节相同的 `dist/`。因此 CI 会用 `git status --porcelain dist/` 检查提交上来的产物是否与源码同步——如果改了 `src/` 却忘了重新构建提交，CI 会直接失败。
+
 ### 发版步骤
 
 ```bash
@@ -171,6 +173,8 @@ git push origin main --tags
 5. `dist` 产物存在，UserScript 头部字段齐全，`@grant` 必须是 `none`
 6. 产物内已内联全部 22 个模块和 2 个 CSS
 7. 传入 `--tag=` 时校验 tag 与版本号匹配
+
+工作流另外用 `git status --porcelain dist/` 校验已提交产物与源码同步（构建可复现，此项才能成立）。
 
 任何一项不通过都会返回非零退出码，CI 随之失败。
 

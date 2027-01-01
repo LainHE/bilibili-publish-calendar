@@ -14,8 +14,7 @@
 
 /*!
  * B站创作中心 · 发布日历 v1.0.0 · 单文件用户脚本（Tampermonkey / Violentmonkey）
- * 由 scripts/build-userscript.js 于 2027-01-01 20:37:39 自动生成
- * 源码在 src/ 下按功能分模块，请改 src/ 后重新构建，不要直接编辑本文件
+ * 由 scripts/build-userscript.js 从 src/ 构建生成，请勿直接编辑本文件
  * 模块顺序与 manifest.json 的 content_scripts[0].js 完全一致（共 22 个）
  */
 

@@ -46,6 +46,16 @@ jobs:
       - name: 校验仓库与产物一致性
         run: npm run verify
 
+      # 构建可复现，因此提交的 dist 必须与源码构建结果完全一致
+      - name: 检查已提交产物与源码同步
+        run: |
+          if [ -n "$(git status --porcelain dist/)" ]; then
+            echo "::error::dist 与 src/ 不同步，请本地执行 npm run build 后一并提交"
+            git --no-pager diff --stat dist/
+            exit 1
+          fi
+          echo "dist 与源码一致"
+
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:

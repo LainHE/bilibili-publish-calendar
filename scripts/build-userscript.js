@@ -182,8 +182,7 @@ function buildBundle(input) {
   const banner = [
     '/*!',
     ' * ' + input.manifest.name + ' v' + input.version + ' · 单文件用户脚本（Tampermonkey / Violentmonkey）',
-    ' * 由 scripts/build-userscript.js 于 ' + stamp() + ' 自动生成',
-    ' * 源码在 src/ 下按功能分模块，请改 src/ 后重新构建，不要直接编辑本文件',
+    ' * 由 scripts/build-userscript.js 从 src/ 构建生成，请勿直接编辑本文件',
     ' * 模块顺序与 manifest.json 的 content_scripts[0].js 完全一致（共 ' + input.modules.length + ' 个）',
     ' */'
   ].join('\n');
@@ -323,6 +322,7 @@ function main() {
 
   console.log('构建完成：' + path.relative(ROOT, outFile));
   console.log('  版本      ' + input.version);
+  console.log('  时间      ' + stamp() + '（仅控制台显示，不写入产物以保持构建可复现）');
   console.log('  模块      ' + input.modules.length + ' 个 JS（' + Math.round(jsBytes / 1024) + ' KB）');
   console.log('  样式      ' + input.styles.length + ' 个 CSS 内联（' + Math.round(cssBytes / 1024) + ' KB）');
   console.log('  产物大小  ' + Math.round(Buffer.byteLength(code, 'utf8') / 1024) + ' KB');
