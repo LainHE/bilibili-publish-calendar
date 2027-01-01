@@ -1,0 +1,55 @@
+name: 构建校验
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 本工程目前零第三方运行时依赖，无 package-lock.json 时跳过安装
+      - name: 安装依赖
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            echo "无 package-lock.json，跳过安装（本工程零依赖）"
+          fi
+
+      - name: 语法检查
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            echo "check $f"
+            node --check "$f" || fail=1
+          done < <(find src scripts -name '*.js' -print0)
+          exit $fail
+
+      - name: 构建用户脚本
+        run: npm run build
+
+      - name: 校验仓库与产物一致性
+        run: npm run verify
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: userscript
+          path: dist/*.user.js
+          if-no-files-found: error
+          retention-days: 14

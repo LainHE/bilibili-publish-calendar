@@ -5,7 +5,8 @@
   "description": "B站创作中心发布日历：在投稿管理页按日展示全部投稿（含定时待发）的发布时间。同一份 src 可构建为 Edge 扩展或单文件 Tampermonkey 用户脚本。",
   "scripts": {
     "build": "node scripts/build-userscript.js",
-    "build:userscript": "node scripts/build-userscript.js"
+    "build:userscript": "node scripts/build-userscript.js",
+    "verify": "node scripts/verify.js"
   },
   "engines": {
     "node": ">=14"

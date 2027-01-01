@@ -1,0 +1,72 @@
+name: 发布用户脚本
+
+# 推送 v* tag 时自动构建并发布 Release，附件为单文件用户脚本。
+# 也可在 Actions 页面手动指定 tag 触发。
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要发布的 tag（例如 v1.0.1，需与 package.json 版本一致）
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 确定版本号
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "本次发布：$TAG"
+
+      - name: 构建用户脚本
+        run: npm run build
+
+      - name: 校验产物与版本一致性
+        run: npm run verify -- --tag=${{ steps.ver.outputs.tag }}
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          FILES=$(ls dist/*.user.js)
+          echo "附件：$FILES"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG 已存在，覆盖上传附件"
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" $FILES \
+              --title "$TAG" \
+              --generate-notes
+          fi
+
+      - name: 输出下载地址
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          ASSET=$(basename "$(ls dist/*.user.js)")
+          echo "下载地址：https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}" >> "$GITHUB_STEP_SUMMARY"

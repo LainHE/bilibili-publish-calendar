@@ -128,7 +128,53 @@ npm run build
 
 `scripts/build-userscript.js` 会按依赖顺序合并 `src` 下全部模块，内联两个 CSS，生成带 UserScript 头部的单文件产物到 `dist/`。头部 `@grant` 必须保持 `none`，否则无法用同源 `fetch` 携带登录态。
 
-## 九、已知限制
+## 九、CI 与发布流程
+
+仓库自带两个 GitHub Actions 工作流，配合 `npm run verify` 做发布前把关。
+
+### 工作流
+
+| 文件 | 触发条件 | 作用 |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | push / PR 到 `main`，或手动触发 | 语法检查 → 构建 → 校验一致性 → 上传产物 |
+| `.github/workflows/release.yml` | 推送 `v*` tag，或手动指定 tag | 构建 → 校验 tag 与版本一致 → 发布 Release 并附 `.user.js` |
+
+两个工作流都不依赖第三方发布 Action，发布用的是 runner 自带的 `gh` CLI 和仓库内置 `GITHUB_TOKEN`，不需要往仓库里放 PAT。
+
+### 发版步骤
+
+```bash
+# 1. 改版本号（package.json 与 manifest.json 必须同步）
+# 2. 构建并本地校验
+npm run build
+npm run verify -- --tag=v1.0.1
+
+# 3. 提交并打 tag
+git add -A
+git commit -m "chore: release v1.0.1"
+git tag v1.0.1
+git push origin main --tags
+```
+
+推送 tag 后，Release 会自动创建并挂上 `dist/bilibili-publish-calendar-<version>.user.js`。如果 tag 与 `package.json` 版本不一致，工作流会在校验步骤直接失败，不会发出错版附件。
+
+想重跑某次发布，在 Actions 里手动触发 `发布用户脚本` 并填同一个 tag，会对已存在的 Release 覆盖附件（`gh release upload --clobber`）。
+
+### verify 脚本校验了什么
+
+`scripts/verify.js` 零依赖，本地和 CI 执行的是同一份逻辑：
+
+1. `package.json` 与 `manifest.json` 版本一致
+2. `manifest` 声明的 JS 与 `src/` 磁盘文件双向一一对应，且 `src/app.js` 必须排在最后
+3. `host-palette.js` 早于 `mount.js`（取色先于挂载）
+4. `web_accessible_resources` 声明的 CSS 与 `src/styles/` 一致
+5. `dist` 产物存在，UserScript 头部字段齐全，`@grant` 必须是 `none`
+6. 产物内已内联全部 22 个模块和 2 个 CSS
+7. 传入 `--tag=` 时校验 tag 与版本号匹配
+
+任何一项不通过都会返回非零退出码，CI 随之失败。
+
+## 十、已知限制
 
 1. 只覆盖「视频投稿管理」页，图文稿件走另一套接口，未纳入
 2. 全量首刷约 63 页、15~20 秒（受 150ms 限速约束），期间日历只显示最近 50 条
