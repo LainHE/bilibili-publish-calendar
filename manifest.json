@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "B站创作中心 · 发布日历",
+  "version": "1.0.0",
+  "description": "在哔哩哔哩创作中心上传管理页新增发布日历视图，按日展示全部投稿（含定时待发）的发布时间，并提示漏发空档。",
+  "minimum_chrome_version": "102",
+  "content_scripts": [
+    {
+      "matches": ["https://member.bilibili.com/platform/upload-manager/article*"],
+      "js": [
+        "src/config/constants.js",
+        "src/utils/logger.js",
+        "src/utils/date.js",
+        "src/utils/dom.js",
+        "src/data/normalizer.js",
+        "src/data/api-client.js",
+        "src/data/fetcher.js",
+        "src/data/aggregator.js",
+        "src/storage/cache-store.js",
+        "src/state/store.js",
+        "src/ui/tooltip.js",
+        "src/ui/day-cell.js",
+        "src/ui/month-grid.js",
+        "src/ui/legend.js",
+        "src/ui/stats-bar.js",
+        "src/ui/detail-panel.js",
+        "src/ui/panel-header.js",
+        "src/ui/calendar-view.js",
+        "src/theme/host-palette.js",
+        "src/inject/mount.js",
+        "src/inject/list-bridge.js",
+        "src/app.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/styles/tokens.css", "src/styles/calendar.css"],
+      "matches": ["https://member.bilibili.com/*"]
+    }
+  ],
+  "host_permissions": ["https://member.bilibili.com/*"]
+}

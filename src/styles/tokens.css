@@ -1,0 +1,86 @@
+/**
+ * 设计令牌（Design Tokens）
+ *
+ * 职责划分：
+ * - 本文件只保留「默认兜底值」与非颜色令牌（字体 / 圆角 / 阴影 / 字号 / 行高）
+ * - 颜色令牌的运行时真实值由 src/theme/host-palette.js 采样宿主底色后派生，
+ *   以 :host{--bpc-*: ...} 注入 Shadow DOM，覆盖本文件的默认值
+ * - 因此宿主页面将来改色时，日历自动跟随，通常不需要改本文件
+ * - 完全取不到色（宿主环境无 getComputedStyle）时，回落到本文件的默认值
+ *
+ * 修改入口：
+ * - 默认兜底色 / 圆角 / 字号 → 本文件
+ * - 派生算法与语义色相       → src/theme/host-palette.js + config/constants.js 的 COLOR
+ *
+ * 不再使用 data-theme 硬编码深色：宿主页面实测不响应 prefers-color-scheme，
+ * 深浅完全由采样到的真实底色决定，data-theme 仅作为调试标记保留。
+ */
+
+:host {
+  all: initial;
+  display: block;
+}
+
+:host {
+  --bpc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC",
+    "Hiragino Sans GB", Arial, sans-serif;
+  --bpc-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 面 / 边 / 线 —— 兜底为「比纯白略灰一档」的中性浅色 */
+  --bpc-bg: #f8f8f9;
+  --bpc-bg-soft: #f2f3f4;
+  --bpc-bg-softer: #f5f6f7;
+  --bpc-border: #e7e9ec;
+  --bpc-border-strong: #d8dbe0;
+  --bpc-divider: #eceef1;
+  --bpc-tooltip-bg: #fdfdfe;
+
+  /* 文字主次（三级） */
+  --bpc-text: #18191c;
+  --bpc-text-sub: #61666d;
+  --bpc-text-faint: #9499a0;
+
+  /* 品牌色：今日描边 / 悬停高亮 */
+  --bpc-brand: #00aeec;
+  --bpc-brand-weak: rgba(0, 174, 236, 0.12);
+
+  /* 日格分档着色：0 / 1 / 2-3 / 4+ */
+  --bpc-level-0: #f5f6f7;
+  --bpc-level-1: #e3f6ea;
+  --bpc-level-2: #a9e3c0;
+  --bpc-level-3: #48bd73;
+
+  --bpc-level-0-text: #9499a0;
+  --bpc-level-1-text: #1b7f47;
+  --bpc-level-2-text: #14663a;
+  --bpc-level-3-text: #ffffff;
+
+  /* 定时待发角标 / 空档与断更提示 */
+  --bpc-pending: #ff8f1f;
+  --bpc-pending-soft: rgba(255, 143, 31, 0.18);
+  --bpc-warn: #f04a4a;
+  --bpc-good: #21a05a;
+
+  /* 空档段纹理 */
+  --bpc-gap-line: rgba(148, 153, 160, 0.42);
+  --bpc-gap-bg: rgba(148, 153, 160, 0.1);
+
+  --bpc-radius-sm: 6px;
+  --bpc-radius: 10px;
+  --bpc-radius-lg: 14px;
+
+  --bpc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --bpc-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+
+  --bpc-fs-xs: 11px;
+  --bpc-fs-sm: 12px;
+  --bpc-fs-md: 13px;
+  --bpc-fs-lg: 16px;
+
+  --bpc-day-height: 54px;
+
+  color: var(--bpc-text);
+  font-family: var(--bpc-font);
+  font-size: var(--bpc-fs-md);
+  line-height: 1.5;
+}
