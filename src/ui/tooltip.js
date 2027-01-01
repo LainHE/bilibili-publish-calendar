@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * Tooltip 组件：单例浮层，悬停日格时展示当日稿件明细（封面 + 标题 + 跳转链接）。
  *

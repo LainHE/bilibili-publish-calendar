@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 日期索引 / 聚合层：把「一堆稿件」变成「按天分组 + 统计指标」。
  *

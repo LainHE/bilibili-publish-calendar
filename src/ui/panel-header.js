@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 面板头部：标题、月份切换、状态文案、手动刷新按钮、同步进度条。
  */

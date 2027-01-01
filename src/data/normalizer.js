@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 数据归一化层：把 /x/web/archives 的原始返回转换成日历可直接消费的最小结构。
  *

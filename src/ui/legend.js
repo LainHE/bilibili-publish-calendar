@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 图例组件：说明日格颜色分档与特殊标记。
  * 调整图例文案/顺序只改这里（色值在 styles/tokens.css）。

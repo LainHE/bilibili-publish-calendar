@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 统计栏组件：展示今日发布数 / 本月合计 / 连续更新天数 / 最近断更天数。
  * 指标由 DayIndex.stats() 计算，本文件只负责呈现与文案。

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 注入挂载层：负责在宿主页面找到位置、建立 Shadow DOM 容器、加载样式。
  *

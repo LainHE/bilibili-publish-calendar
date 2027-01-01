@@ -1,10 +1,13 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 缓存层：localStorage 按 mid 隔离存储，带 schema 版本与 TTL。
  *
  * 存储结构（key: bpc:v）：
  * {
  *   schemaVersion: 1,
- *   mid: "90286",
+ *   mid: "1234567",
  *   fetchedAt: 1798798200000,   // 毫秒
  *   total: 3131,
  *   items: [ { bvid, title, publishTs, isScheduled, isPending, ... } ]

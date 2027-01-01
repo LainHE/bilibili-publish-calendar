@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 轻量 DOM 构建工具，避免引入任何框架依赖。
  * 所有 UI 模块都通过它创建节点，保证结构一致、便于替换。

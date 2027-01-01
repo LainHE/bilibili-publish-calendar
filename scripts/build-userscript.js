@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 构建脚本：把 src 下的全部模块合并成一个自包含的 Tampermonkey 用户脚本（.user.js）
  *
@@ -29,7 +32,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 
 /** UserScript 名称（带版本号的产物文件名另算） */
 const SCRIPT_BASENAME = 'bilibili-publish-calendar';
-const NAMESPACE = 'https://github.com/local/bilibili-publish-calendar';
+const NAMESPACE = 'https://github.com/LainHE/bilibili-publish-calendar';
 const AUTHOR = 'bilibili-publish-calendar';
 const SUPPORT_FILES = ['README.md'];
 

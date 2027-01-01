@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 日历视图协调层：组装头部、网格、图例、统计栏、明细面板，并处理视图内交互
  * （月份切换、键盘 ← →、悬停 tooltip、点击日格）。

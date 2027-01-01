@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * 当日稿件明细面板：点击日格后在本地面板内反查该日稿件（数据来自缓存，不发起请求）。
  * 每条稿件可点击跳转到 B 站稿件页。
