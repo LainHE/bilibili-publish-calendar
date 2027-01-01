@@ -17,7 +17,7 @@
 3. 把这个 `.user.js` 文件直接拖进浏览器窗口，Tampermonkey 会弹出安装页，点「安装」
 4. 打开 <https://member.bilibili.com/platform/upload-manager/article>
 
-升级：改 `package.json` 里的版本号 → `npm run build` → 把新生成的 `.user.js` 拖进浏览器覆盖安装。
+升级：把 `package.json` 与 `manifest.json` 的版本号一起改掉，推一个 `v*` tag，GitHub Actions 会自动构建并把新的 `.user.js` 挂到 Release 附件；下载后拖进浏览器覆盖即可。发版细节见 [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)。
 
 ### 方式二：浏览器扩展
 
