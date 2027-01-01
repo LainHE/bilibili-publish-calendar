@@ -38,6 +38,15 @@ const SUPPORT_FILES = ['README.md'];
 
 /* ------------------------------ 基础工具 ------------------------------ */
 
+/**
+ * 读取文本并统一换行为 LF。
+ * Windows 上 git 会把工作区文件转成 CRLF，若不归一，同一份源码在 Windows / Linux
+ * 会构建出不同字节的产物，CI 的产物同步检查就会误报。
+ */
+function readText(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+}
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -86,7 +95,7 @@ function loadInputs() {
 
   const modules = (contentScript.js || []).map(function (rel) {
     const abs = ensureFile(toAbs(rel), 'manifest.content_scripts[0].js 列出的模块');
-    return { rel: rel, abs: abs, source: fs.readFileSync(abs, 'utf8') };
+    return { rel: rel, abs: abs, source: readText(abs) };
   });
   if (!modules.length) throw new Error('manifest.json 中 js 列表为空');
 
@@ -103,7 +112,7 @@ function loadInputs() {
 
   const styles = cssFiles.map(function (rel) {
     const abs = ensureFile(toAbs(rel), 'manifest.web_accessible_resources 列出的样式文件');
-    return { rel: rel, abs: abs, css: fs.readFileSync(abs, 'utf8') };
+    return { rel: rel, abs: abs, css: readText(abs) };
   });
 
   const matches = contentScript.matches || [];
